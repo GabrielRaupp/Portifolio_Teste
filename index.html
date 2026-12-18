@@ -2,201 +2,349 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfólio | Gabriel Raupp Pimentel</title>
+    <title>Gabriel Raupp Pimentel | Desenvolvedor back-end</title>
 
     <meta
       name="description"
-      content="Portfólio pessoal de Gabriel Raupp Pimentel com links, projetos e formas de contato."
+      content="Gabriel Raupp Pimentel, desenvolvedor back-end. Projetos com Node.js, Express, React, MySQL e MongoDB."
     />
     <meta name="author" content="Gabriel Raupp Pimentel" />
+    <meta name="theme-color" content="#16121d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gabriel Raupp Pimentel" />
+    <meta
+      property="og:description"
+      content="Desenvolvedor back-end. Projetos com Node.js, Express, React, MySQL e MongoDB."
+    />
+
+    <link rel="icon" href="./assets/avatar.jpeg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="./js.js"></script>
   </head>
   <body>
-    <div id="container">
-      <header id="profile">
-        <button
-          id="switch"
-          type="button"
-          aria-label="Alternar tema claro/escuro"
-          aria-pressed="false"
-          onclick="toggleMode()"
-        >
-          <span class="switch-track"></span>
-          <span class="switch-thumb"></span>
-        </button>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-        <img
-          id="avatar"
-          src="./assets/avatar.jpeg"
-          class="avatar"
-          alt="Foto de perfil de Gabriel Raupp Pimentel"
-          width="112"
-          height="112"
-        />
+    <div class="page">
+      <header class="side">
+        <div class="side-top">
+          <img
+            id="avatar"
+            class="avatar"
+            src="./assets/avatar.jpeg"
+            alt="Foto de Gabriel Raupp Pimentel"
+            width="88"
+            height="88"
+          />
+
+          <button
+            id="switch"
+            type="button"
+            aria-label="Tema claro"
+            aria-pressed="false"
+          >
+            <span class="switch-thumb">
+              <svg class="icon-moon" viewBox="0 0 512 512" aria-hidden="true">
+                <path
+                  d="M160 136c0-30.62 4.51-61.61 16-88C99.57 81.27 48 159.32 48 248c0 119.29 96.71 216 216 216 88.68 0 166.73-51.57 200-128-26.39 11.49-57.38 16-88 16-119.29 0-216-96.71-216-216z"
+                />
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 512 512" aria-hidden="true">
+                <path
+                  d="M256 48v48M256 416v48M403.08 108.92l-33.94 33.94M142.86 369.14l-33.94 33.94M464 256h-48M96 256H48M403.08 403.08l-33.94-33.94M142.86 142.86l-33.94-33.94"
+                />
+                <circle cx="256" cy="256" r="80" />
+              </svg>
+            </span>
+          </button>
+        </div>
 
         <h1>Gabriel Raupp Pimentel</h1>
-        <p class="tagline">Portfólio pessoal &amp; links principais</p>
+        <p class="role">Desenvolvedor back-end</p>
+        <p class="intro">
+          Construo APIs, sistemas web e automações. Nas horas vagas, me arrisco
+          no desenvolvimento de jogos.
+        </p>
+
+        <nav class="nav" aria-label="Seções">
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <ul class="social" aria-label="Redes sociais">
+          <li>
+            <a
+              href="https://github.com/GabrielRaupp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <svg viewBox="0 0 512 512" aria-hidden="true">
+                <path
+                  d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/gabriel-rp-undefined-5800b6262/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 512 512" aria-hidden="true">
+                <path
+                  d="M444.17 32H70.28C49.85 32 32 46.7 32 66.89v374.72C32 461.91 49.85 480 70.28 480h373.78c20.54 0 35.94-18.21 35.94-38.39V66.89C480.12 46.7 464.6 32 444.17 32zm-273.3 373.43h-64.18V205.88h64.18zM141 175.54h-.46c-20.54 0-33.84-15.29-33.84-34.43 0-19.49 13.65-34.42 34.65-34.42s33.85 14.82 34.31 34.42c-.01 19.14-13.31 34.43-34.66 34.43zm264.43 229.89h-64.18V296.32c0-26.14-9.34-44-32.56-44-17.74 0-28.24 12-32.91 23.69-1.75 4.2-2.22 9.92-2.22 15.76v113.66h-64.18V205.88h64.18v27.77c9.34-13.3 23.93-32.44 57.88-32.44 42.13 0 74 27.77 74 87.64z"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/raupp.20/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 512 512" aria-hidden="true">
+                <path
+                  d="M349.33 69.33a93.62 93.62 0 0193.34 93.34v186.66a93.62 93.62 0 01-93.34 93.34H162.67a93.62 93.62 0 01-93.34-93.34V162.67a93.62 93.62 0 0193.34-93.34h186.66m0-37.33H162.67C90.8 32 32 90.8 32 162.67v186.66C32 421.2 90.8 480 162.67 480h186.66C421.2 480 480 421.2 480 349.33V162.67C480 90.8 421.2 32 349.33 32z"
+                />
+                <path
+                  d="M377.33 162.67a28 28 0 1128-28 27.94 27.94 0 01-28 28zM256 181.33A74.67 74.67 0 11181.33 256 74.75 74.75 0 01256 181.33m0-37.33a112 112 0 10112 112 112 112 0 00-112-112z"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:gabiraupppimentel@gmail.com" aria-label="E-mail">
+              <svg viewBox="0 0 512 512" aria-hidden="true" class="stroke">
+                <rect x="48" y="96" width="416" height="320" rx="40" ry="40" />
+                <path d="M112 160l144 112 144-112" />
+              </svg>
+            </a>
+          </li>
+        </ul>
       </header>
 
-      <main>
-        <section id="links-section" aria-label="Links principais">
-          <ul class="links-list">
-            <li>
-              <a
-                href="https://www.instagram.com/gabriel.raupp17/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Me siga no Instagram
-              </a>
+      <main id="conteudo">
+        <section id="sobre" aria-labelledby="sobre-titulo">
+          <h2 id="sobre-titulo">Sobre</h2>
+          <p>
+            Sou desenvolvedor com foco em back-end. Gosto de entender o caminho
+            que o dado faz: de onde ele vem, como fica guardado e como chega
+            organizado na tela de quem usa.
+          </p>
+          <p>
+            Já fiz sistemas de cadastro com controle de acesso, uma agenda de
+            horários com recuperação de senha por e-mail e um painel que recebe
+            leituras de sensores instalados em caixas de abelha. Fora isso,
+            estudo Unity e escrevo scripts para automatizar tarefas repetitivas.
+          </p>
+          <p>
+            Estou em busca de oportunidades para crescer na área. Se você tem
+            uma vaga ou um projeto em mente, vai ser um prazer conversar.
+          </p>
+        </section>
+
+        <section id="projetos" aria-labelledby="projetos-titulo">
+          <h2 id="projetos-titulo">Projetos</h2>
+
+          <ol class="projects">
+            <li class="project">
+              <span class="project-year">2024</span>
+              <div class="project-body">
+                <h3>
+                  <a
+                    href="https://github.com/GabrielRaupp/Projeto_Abelha"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Projeto Abelha</a
+                  >
+                </h3>
+                <p>
+                  Monitoramento de caixas de abelha. Sensores enviam
+                  temperatura, umidade e pressão para uma API em Node.js, os
+                  dados ficam no MySQL e aparecem em gráficos que se atualizam a
+                  cada 3 minutos, com filtro por data.
+                </p>
+                <ul class="tags" aria-label="Tecnologias">
+                  <li>Node.js</li>
+                  <li>Express</li>
+                  <li>MySQL</li>
+                  <li>Chartist.js</li>
+                </ul>
+              </div>
             </li>
 
+            <li class="project">
+              <span class="project-year">2024</span>
+              <div class="project-body">
+                <h3>
+                  <a
+                    href="https://github.com/GabrielRaupp/TCC_Realmente_Finalizado"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >IntelAgend</a
+                  >
+                </h3>
+                <p>
+                  Meu TCC. Agenda onde cada aluno cadastra seus horários por
+                  disciplina. Tem login com senha criptografada, sessão,
+                  recuperação de senha por e-mail e limpeza automática dos
+                  horários que já passaram.
+                </p>
+                <ul class="tags" aria-label="Tecnologias">
+                  <li>React</li>
+                  <li>Node.js</li>
+                  <li>Express</li>
+                  <li>MongoDB</li>
+                  <li>Nodemailer</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="project">
+              <span class="project-year">2025</span>
+              <div class="project-body">
+                <h3>
+                  <a
+                    href="https://github.com/GabrielRaupp/Trabalho_Academia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >GymCalc</a
+                  >
+                </h3>
+                <p>
+                  App para quem treina: calcula taxa metabólica basal, gasto
+                  calórico diário e hidratação, sugere alimentos e mostra os
+                  resultados num painel com gráfico.
+                </p>
+                <ul class="tags" aria-label="Tecnologias">
+                  <li>React</li>
+                  <li>Vite</li>
+                  <li>Chart.js</li>
+                  <li>React Router</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="project">
+              <span class="project-year">2024</span>
+              <div class="project-body">
+                <h3>
+                  <a
+                    href="https://github.com/GabrielRaupp/Crud_Raupp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Gerenciador de usuários</a
+                  >
+                </h3>
+                <p>
+                  CRUD completo com login e permissões diferentes para
+                  administradores e usuários comuns, organizado em rotas,
+                  controllers e models.
+                </p>
+                <ul class="tags" aria-label="Tecnologias">
+                  <li>Node.js</li>
+                  <li>Express</li>
+                  <li>MySQL</li>
+                  <li>EJS</li>
+                  <li>Bootstrap</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <a
+            class="more"
+            href="https://github.com/GabrielRaupp?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Ver todos os repositórios no GitHub</a
+          >
+        </section>
+
+        <section id="stack" aria-labelledby="stack-titulo">
+          <h2 id="stack-titulo">Stack</h2>
+
+          <dl class="stack">
+            <div>
+              <dt>Linguagens</dt>
+              <dd>JavaScript, TypeScript, Python, PHP, SQL</dd>
+            </div>
+            <div>
+              <dt>Back-end</dt>
+              <dd>Node.js, Express, MySQL, PostgreSQL, MongoDB</dd>
+            </div>
+            <div>
+              <dt>Front-end</dt>
+              <dd>React, HTML, CSS, EJS</dd>
+            </div>
+            <div>
+              <dt>Ferramentas</dt>
+              <dd>Git, Linux, VS Code, Unity</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="contato" aria-labelledby="contato-titulo">
+          <h2 id="contato-titulo">Contato</h2>
+          <p>
+            Para vagas, freelas ou só trocar uma ideia sobre código, me chama
+            por e-mail ou WhatsApp.
+          </p>
+
+          <a class="email" href="mailto:gabiraupppimentel@gmail.com"
+            >gabiraupppimentel@gmail.com</a
+          >
+
+          <ul class="contact-list">
             <li>
               <a
                 href="https://api.whatsapp.com/send?phone=554899795671"
                 target="_blank"
                 rel="noopener noreferrer"
+                >WhatsApp</a
               >
-                Fale comigo no WhatsApp
-              </a>
             </li>
-
-            <li>
-              <a
-                href="https://github.com/GabrielRaupp"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver meu GitHub / portfólio técnico
-              </a>
-            </li>
-
             <li>
               <a
                 href="https://www.linkedin.com/in/gabriel-rp-undefined-5800b6262/"
                 target="_blank"
                 rel="noopener noreferrer"
+                >LinkedIn</a
               >
-                Ver meu LinkedIn
-              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/GabrielRaupp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub</a
+              >
             </li>
           </ul>
         </section>
 
-        <section id="about">
-          <h2>Sobre mim</h2>
-          <p>
-            Aqui você pode escrever um resumo curto sobre quem você é, o que faz
-            e o que está buscando.
-            <br />
-            Exemplo: Sou um programador fullstack, gosto de criar soluções
-            simples e objetivas, e estou em busca de oportunidades para crescer
-            profissionalmente.
-          </p>
-        </section>
-
-        <section id="projects">
-          <h2>Projetos em destaque</h2>
-
-          <div class="projects-grid">
-            <article class="project-card">
-              <h3>Projeto 1</h3>
-              <p>
-                Descreva um projeto legal que você fez. Fale em 1–2 frases o
-                problema que ele resolve e as tecnologias usadas.
-              </p>
-              <a
-                href="https://github.com/GabrielRaupp"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver no GitHub
-              </a>
-            </article>
-
-            <article class="project-card">
-              <h3>Projeto 2</h3>
-              <p>
-                Mais um projeto que você quer destacar. Pode ser estudo,
-                freelancer, algo da faculdade/curso etc.
-              </p>
-              <a
-                href="https://github.com/GabrielRaupp"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver no GitHub
-              </a>
-            </article>
-          </div>
-        </section>
-
-        <section id="contact">
-          <h2>Contato</h2>
-          <p>
-            Para parcerias, oportunidades ou dúvidas, você pode falar comigo
-            pelo WhatsApp ou LinkedIn. Se quiser, coloque também seu e-mail
-            aqui.
-          </p>
-        </section>
+        <footer>
+          <small>&copy; <span id="year">2026</span> Gabriel Raupp Pimentel</small>
+        </footer>
       </main>
-
-      <div id="social-links" aria-label="Redes sociais">
-        <a
-          href="https://github.com/GabrielRaupp"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <ion-icon name="logo-github"></ion-icon>
-        </a>
-
-        <a
-          href="https://www.instagram.com/raupp.20/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-        >
-          <ion-icon name="logo-instagram"></ion-icon>
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/gabriel-raupp-pimentel-77990238b/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-        >
-          <ion-icon name="logo-linkedin"></ion-icon>
-        </a>
-      </div>
-
-      <footer>
-        <small>
-          &copy; <span id="year"></span> Gabriel Raupp Pimentel. Todos os
-          direitos reservados.
-        </small>
-      </footer>
     </div>
-
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    ></script>
-
-    <script src="./js.js"></script>
   </body>
 </html>

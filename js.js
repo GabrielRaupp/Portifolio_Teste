@@ -1,57 +1,62 @@
-;(function initTheme() {
-  const savedTheme = localStorage.getItem("theme")
-  const html = document.documentElement
+;(function applySavedTheme() {
+  const saved = localStorage.getItem("theme")
+  const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches
 
-  if (savedTheme === "light") {
-    html.classList.add("light")
+  if (saved === "light" || (!saved && prefersLight)) {
+    document.documentElement.classList.add("light")
   }
-
-  updateAvatar()
-  updateSwitchAria()
-  updateYear()
 })()
 
-function toggleMode() {
+document.addEventListener("DOMContentLoaded", () => {
   const html = document.documentElement
-  html.classList.toggle("light")
+  const switchButton = document.querySelector("#switch")
+  const avatar = document.querySelector("#avatar")
+  const themeColor = document.querySelector('meta[name="theme-color"]')
 
-  const isLight = html.classList.contains("light")
-  localStorage.setItem("theme", isLight ? "light" : "dark")
+  function syncTheme() {
+    const isLight = html.classList.contains("light")
 
-  updateAvatar()
-  updateSwitchAria()
-}
-
-function updateAvatar() {
-  const html = document.documentElement
-  const img = document.querySelector("#avatar")
-
-  if (!img) return
-
-  if (html.classList.contains("light")) {
-    img.setAttribute("src", "./assets/avatar2.jpeg")
-  } else {
-    img.setAttribute("src", "./assets/avatar.jpeg")
+    avatar.src = isLight ? "./assets/avatar2.jpeg" : "./assets/avatar.jpeg"
+    themeColor.content = isLight ? "#fbf9fd" : "#16121d"
+    switchButton.setAttribute("aria-pressed", String(isLight))
   }
-}
 
-function updateSwitchAria() {
-  const html = document.documentElement
-  const btn = document.querySelector("#switch")
+  switchButton.addEventListener("click", () => {
+    html.classList.toggle("light")
+    localStorage.setItem(
+      "theme",
+      html.classList.contains("light") ? "light" : "dark"
+    )
+    syncTheme()
+  })
 
-  if (!btn) return
+  syncTheme()
 
-  const isLight = html.classList.contains("light")
-  btn.setAttribute("aria-pressed", isLight ? "true" : "false")
-  btn.setAttribute(
-    "aria-label",
-    isLight ? "Alternar para tema escuro" : "Alternar para tema claro"
-  )
-}
+  document.querySelector("#year").textContent = new Date().getFullYear()
 
-function updateYear() {
-  const yearSpan = document.querySelector("#year")
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear()
+  const navLinks = [...document.querySelectorAll(".nav a")]
+  const sections = navLinks.map((link) => document.querySelector(link.hash))
+
+  function highlightCurrentSection() {
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4
+
+    let current = sections[0]
+
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+        current = section
+      }
+    })
+
+    if (atBottom) current = sections[sections.length - 1]
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.hash === `#${current.id}`)
+    })
   }
-}
+
+  window.addEventListener("scroll", highlightCurrentSection, { passive: true })
+  highlightCurrentSection()
+})
